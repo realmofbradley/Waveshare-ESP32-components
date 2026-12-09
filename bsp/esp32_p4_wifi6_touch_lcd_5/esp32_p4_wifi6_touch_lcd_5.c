@@ -74,6 +74,11 @@ esp_err_t bsp_i2c_init(void)
         .sda_io_num = BSP_I2C_SDA,
         .scl_io_num = BSP_I2C_SCL,
         .i2c_port = BSP_I2C_NUM,
+        // Smart clock: ignore spikes shorter than 7 clock cycles (Espressif's
+        // example value) and add the internal pull-ups as a backup to the
+        // board's. Without these the touch reads hit frequent "bus busy" errors.
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true,
     };
     BSP_ERROR_CHECK_RETURN_ERR(i2c_new_master_bus(&i2c_bus_conf, &i2c_handle));
 
